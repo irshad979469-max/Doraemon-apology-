@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffe2ee">
+<title>Ek Chhota Sa Sorry 💗</title>
+<style>
+:root{--pink:#ff7eaa;--deep:#e94f87;--soft:#fff0f6;--ink:#6b3650}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:radial-gradient(circle at 15% 15%,#fff 0 5%,transparent 30%),linear-gradient(135deg,#ffe7f0,#ffd4e5 55%,#fff0f6);overflow-x:hidden}
+#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.float{position:absolute;bottom:-40px;opacity:.6;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+main{position:relative;z-index:1;min-height:100vh;display:grid;place-items:center;padding:22px}
+.screen{display:none;width:min(100%,520px);min-height:570px;padding:30px 24px;border:1px solid #ffffffb8;border-radius:30px;background:#ffffffd9;box-shadow:0 18px 55px #b94f7830;text-align:center;backdrop-filter:blur(10px);animation:pop .45s ease}
+.screen.active{display:flex;flex-direction:column;align-items:center;justify-content:center}
+@keyframes pop{from{opacity:0;transform:translateY(15px) scale(.98)}to{opacity:1;transform:none}}
+.sticker{font-size:64px;margin:0 0 12px;filter:drop-shadow(0 6px 5px #e77aa344)}
+h1{font-size:clamp(25px,6vw,34px);line-height:1.2;margin:8px 0 14px;color:#d94d83}
+p{font-size:17px;line-height:1.65;margin:8px 0 18px}
+.small{font-size:13px;opacity:.75}
+button{border:0;border-radius:999px;padding:13px 22px;margin:7px;background:linear-gradient(135deg,#ff8db6,#f15f98);color:white;font-weight:700;font-size:15px;box-shadow:0 7px 16px #e95b9233;cursor:pointer}
+button.secondary{background:#fff;color:#d94d83;border:1px solid #ffc1d8;box-shadow:none}
+button:focus-visible{outline:3px solid #9a3b68;outline-offset:3px}
+.buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:10px}
+.envelope{font-size:100px;cursor:pointer;transition:transform .25s}
+.envelope:active{transform:scale(.9)}
+.letter,.giftbox{background:#fff4f8;border:1px dashed #f49abb;border-radius:20px;padding:18px;margin:12px 0;width:100%}
+.gift{font-size:94px;cursor:pointer;transition:transform .3s}
+.gift:active{transform:rotate(-12deg) scale(1.1)}
+.message{white-space:pre-line;text-align:left;font-size:16px}
+.progress{width:100%;height:6px;background:#ffe0ec;border-radius:20px;margin:0 0 20px;overflow:hidden}
+.progress span{display:block;height:100%;background:#f16b9e;transition:width .3s}
+#music{position:fixed;right:14px;top:14px;z-index:5;background:#fff;color:#d94d83;border:1px solid #ffc1d8;padding:10px 14px;font-size:13px}
+.heartburst{font-size:40px;letter-spacing:5px;animation:pulse 1s infinite alternate}
+@keyframes pulse{to{transform:scale(1.12)}}
+#yesButton.ready{animation:gentlePulse 1s ease-in-out infinite alternate}
+@keyframes gentlePulse{to{transform:scale(1.06);box-shadow:0 9px 22px #e95b9270}}
+@media(max-height:700px){.screen{min-height:unset;padding:22px 18px}.sticker{font-size:50px}}
+</style>
+</head>
+<body>
+<div id="hearts"></div>
+<button id="music" onclick="toggleMusic()">♫ Music: Off</button>
+<main>
+<section class="screen active" id="s1"><div class="progress"><span style="width:11%"></span></div><div class="sticker">🧸💗</div><h1>Ek chhoti si baat kehni hai...</h1><p>Mujhe pata hai tum naraz ho. Bas 2 minute dena, please?</p><p class="small">Aage badhne ke liye button dabao ✨</p><button onclick="go(2)">Chalo, sunte hain 💌</button></section>
+<section class="screen" id="s2"><div class="progress"><span style="width:22%"></span></div><div class="sticker">🥺🌷</div><h1>Sabse pehle...</h1><p>I'm really sorry. Mera intention tumhe hurt karna nahi tha, lekin meri baat se tumhe bura laga — aur main uski responsibility leta hoon.</p><button onclick="go(3)">Aage dekho 💗</button></section>
+<section class="screen" id="s3"><div class="progress"><span style="width:33%"></span></div><div class="sticker">💌</div><h1>Tumhare liye ek letter</h1><p>Envelope par tap karo. Andar ek chhota sa message hai.</p><div class="envelope" onclick="openLetter()">✉️</div><div class="letter" id="letter" hidden><p>Dear Special Person,</p><p>Main apni galti samajhne ki koshish kar raha hoon. Tumhari feelings mere liye important hain. Jab tum ready ho, main calmly tumhari baat sunna chahta hoon. 💗</p></div><button onclick="go(4)">Next surprise 🎀</button></section>
+<section class="screen" id="s4"><div class="progress"><span style="width:44%"></span></div><div class="sticker">🎁✨</div><h1>Ek tiny sa gift!</h1><p>Gift box par tap karke kholo.</p><div class="gift" onclick="openGift()">🎁</div><div class="giftbox" id="giftbox" hidden><div class="heartburst">💖💗💞</div><p>Ye gift hai ek honest promise ka: main apni baat aur actions dono se better karne ki koshish karunga.</p></div><button onclick="go(5)">Mera message padho 💌</button></section>
+<section class="screen" id="s5"><div class="progress"><span style="width:55%"></span></div><div class="sticker">🐻‍❄️💞</div><h1>Sirf tumhare liye...</h1><div class="letter message">Meri jaan 😘\nmera bachha ♥️\nmera babu 🎀\nmeri rasmalai 💋\n\nMain pagal hoon, kabhi-kabhi kuch bhi bol deta hoon 😓\nPlease, please, please maaf kar do 😭\n\nTumhara hi hoon na ☹️\nMaaf kar do mere pyare babu 😘\n\nI LOVE YOU\nI LOVE YOU\nI LOVE YOU SO MUCH ♥️♥️♥️</div><p class="small">— Dil se likha hua message</p><button onclick="go(6)">Ek aur baat 💗</button></section>
+<section class="screen" id="s6"><div class="progress"><span style="width:66%"></span></div><div class="sticker">🌈🫶</div><h1>Tumhari feelings important hain</h1><p>Main ye expect nahi karta ki tum turant sab bhool jao. Agar tum hurt ho, toh tumhari feelings valid hain. Main sunne ke liye ready hoon.</p><button onclick="go(7)">Aage chalo 🌸</button></section>
+<section class="screen" id="s7"><div class="progress"><span style="width:77%"></span></div><div class="sticker">🐼💝</div><h1>Ek promise</h1><p>Main koshish karunga ki aage se bolne se pehle sochun, tumhari baat dhyan se sunun, aur sirf sorry bolne ke bajaye apne actions se bhi dikhaun.</p><button onclick="go(8)">Ab tumhari baari 💌</button></section>
+<section class="screen" id="s8"><div class="progress"><span style="width:88%"></span></div><div class="sticker">🥹💗</div><h1>Ab tum kya feel karte ho?</h1><p>Koi pressure nahi. Jo sach mein feel hota hai, wahi choose karna.</p><div class="buttons"><button id="yesButton" onclick="choose('yes')">Haan, maaf kiya 💗</button><button class="secondary" id="wobbleNo" onclick="handleNoTap()">Nahi 🙈</button></div><p class="small" id="funnyNoMessage" aria-live="polite">Agar mann ho toh ek baar phir soch lena 🥺</p></section>
+<section class="screen" id="s9"><div class="progress"><span style="width:100%"></span></div><div class="sticker" id="resultSticker">💗</div><h1 id="resultTitle">Thank you</h1><p id="resultText">Tumne apni feelings share ki, uske liye thank you.</p><div class="heartburst" id="resultHearts">💗✨💗</div><button class="secondary" onclick="go(1)">Start se dekho ↺</button></section>
+</main>
+<script>
+let current=1;
+function go(n){document.getElementById('s'+current).classList.remove('active');current=n;document.getElementById('s'+current).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function openLetter(){document.getElementById('letter').hidden=false}
+function openGift(){document.getElementById('giftbox').hidden=false}
+const noMessages=[
+ 'Arey, dobara soch lo na 🥺',
+ 'Itni jaldi naraz mat ho na 😔',
+ 'Ek baar phir soch lo please 🥹',
+ 'Please, ek aakhri baar soch lo 💕',
+ 'Shayad ab maaf kar do? 🥺💗'
+];
+let noTapCount=0;
+function handleNoTap(){
+ const message=document.getElementById('funnyNoMessage');
+ const yesButton=document.getElementById('yesButton');
+ if(noTapCount<noMessages.length){
+   message.textContent=noMessages[noTapCount];
+   noTapCount++;
+   if(noTapCount===noMessages.length){
+     yesButton.classList.add('ready');
+     message.textContent='Bas, ab tumhari marzi 🥺💗 Haan ya Nahi — jo dil kahe wahi choose karna.';
+   }
+ }else{
+   choose('no');
+ }
+}
+function choose(choice){
+ const title=document.getElementById('resultTitle'),text=document.getElementById('resultText'),sticker=document.getElementById('resultSticker'),hearts=document.getElementById('resultHearts');
+ if(choice==='yes'){title.textContent='Thank you! 💗';text.textContent='Tumne maaf kiya, iske liye dil se thank you. Main is trust ki respect karunga aur apne actions se better banne ki koshish karunga.';sticker.textContent='🥰🎉';hearts.textContent='💖💗💞✨💗';confetti();}
+ else{title.textContent='Koi baat nahi. 🌷';text.textContent='Tumhara decision important hai. Agar tum abhi maaf nahi karna chahte, main uski respect karta hoon. Jab comfortable ho, tab baat kar sakte hain.';sticker.textContent='🫶🌸';hearts.textContent='🌷💗🌷';}
+ go(9);
+}
+function confetti(){const layer=document.getElementById('hearts');for(let i=0;i<24;i++){const e=document.createElement('span');e.className='float';e.textContent=['💗','✨','🎉','💕'][i%4];e.style.left=Math.random()*100+'%';e.style.animationDuration=(2+Math.random()*2)+'s';e.style.fontSize=(16+Math.random()*18)+'px';layer.appendChild(e);setTimeout(()=>e.remove(),4500);}}
+const layer=document.getElementById('hearts');for(let i=0;i<18;i++){const e=document.createElement('span');e.className='float';e.textContent=['♡','♥','✨','🌸'][i%4];e.style.left=Math.random()*100+'%';e.style.animationDuration=(7+Math.random()*10)+'s';e.style.animationDelay=(-Math.random()*12)+'s';e.style.fontSize=(14+Math.random()*22)+'px';layer.appendChild(e);}
+let audioCtx=null,musicOn=false,loopTimer=null,step=0;const notes=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46];
+function playNote(){if(!audioCtx||!musicOn)return;const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=notes[step%notes.length];gain.gain.setValueAtTime(.0001,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.045,audioCtx.currentTime+.04);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.42);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.45);step++;}
+async function toggleMusic(){const btn=document.getElementById('music');if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')await audioCtx.resume();musicOn=!musicOn;if(musicOn){playNote();loopTimer=setInterval(playNote,480);btn.textContent='♫ Music: On';}else{clearInterval(loopTimer);btn.textContent='♫ Music: Off';}}
+</script>
+</body>
+</html>
